@@ -14,14 +14,6 @@ flake-utils.lib.eachSystem supported-systems (
   system:
   let
     pkgs = import nixpkgs { inherit system; };
-    # pkg_pfs_tool uses the 2.x RSA API and requires AES-CMAC support.
-    mbedtls = pkgs.mbedtls_2.overrideAttrs (old: {
-      postConfigure =
-        (old.postConfigure or "")
-        + ''
-          perl scripts/config.pl set MBEDTLS_CMAC_C
-        '';
-    });
   in
   {
     packages.pkg-pfs-tool = pkgs.stdenv.mkDerivation {
@@ -37,7 +29,14 @@ flake-utils.lib.eachSystem supported-systems (
 
       nativeBuildInputs = [ pkgs.cmake ];
       buildInputs = [
-        mbedtls
+        # pkg_pfs_tool uses the 2.x RSA API and requires AES-CMAC support.
+        (pkgs.mbedtls_2.overrideAttrs (old: {
+          postConfigure =
+            (old.postConfigure or "")
+            + ''
+              perl scripts/config.pl set MBEDTLS_CMAC_C
+            '';
+        }))
         pkgs.uthash
         pkgs.zlib
       ];
