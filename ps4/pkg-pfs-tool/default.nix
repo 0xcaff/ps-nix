@@ -41,7 +41,10 @@ flake-utils.lib.eachSystem supported-systems (
         pkgs.zlib
       ];
 
-      patches = [ ./config-file.patch ];
+      patches = [
+        ./config-file.patch
+        ./long-config-lines.patch
+      ];
 
       postPatch = ''
         # Use nixpkgs' headers and libraries instead of bundled prebuilt copies.
