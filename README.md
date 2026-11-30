@@ -4,6 +4,7 @@ a collection of unofficial Playstation toolchains packaged in nix. Currently inc
 
 * https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain
 * https://github.com/ps2dev/ps2dev
+* https://github.com/flatz/pkg_pfs_tool
 
 ## getting started
 
@@ -11,6 +12,23 @@ a collection of unofficial Playstation toolchains packaged in nix. Currently inc
 nix develop github:0xcaff/ps-nix#ps2dev
 nix develop --impure github:0xcaff/ps-nix#ps4
 ```
+
+### pkg-pfs-tool
+
+```
+nix run github:0xcaff/ps-nix#pkg-pfs-tool -- --help
+```
+
+The tool reads the configuration specified by `PKG_PFS_TOOL_CONFIG`, then
+`config.ini` in the current directory, falling back to the bundled template.
+To supply your own keys, copy the template to a writable location and edit it:
+
+```
+nix build github:0xcaff/ps-nix#pkg-pfs-tool
+cp result/share/pkg-pfs-tool/config.ini ./config.ini
+```
+
+Set `PKG_PFS_TOOL_CONFIG` to use a configuration file elsewhere.
 
 ## why nix
 
