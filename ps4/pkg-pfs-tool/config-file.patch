@@ -1,0 +1,27 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -1802,8 +1802,7 @@
+ }
+ 
+ int main(int argc, char* argv[]) {
+-	char program_directory[PATH_MAX];
+-	char config_file_path[PATH_MAX];
++	const char* config_file_path = getenv("PKG_PFS_TOOL_CONFIG");
+ 	int is_package_input_file, any_cmd;
+ 	char* p;
+ 	int ret = 0;
+@@ -1816,12 +1815,8 @@
+ 
+ 	atexit(&cleanup);
+ 
+-	char *program_path = argv[0];
+-	#ifdef _WIN32
+-	_get_pgmptr(&program_path);
+-	#endif
+-	path_get_directory(program_directory, sizeof(program_directory), program_path);
+-	snprintf(config_file_path, sizeof(config_file_path), "%s%s%s", program_directory, (*program_directory != '\0') ? "/" : "", CONFIG_FILE);
++	if (!config_file_path || !*config_file_path)
++		config_file_path = is_file(CONFIG_FILE) ? CONFIG_FILE : "@configFile@";
+ 
+ 	if (!crypto_initialize())
+ 		error("Unable to initialize crypto.");
