@@ -64,13 +64,6 @@ flake-utils.lib.eachSystem supported-systems (
         install -Dm644 ../config.ini "$out/share/pkg-pfs-tool/config.ini"
         runHook postInstall
       '';
-
-      meta = {
-        description = "PKG/PFS unpacker for PS4";
-        homepage = "https://github.com/flatz/pkg_pfs_tool";
-        mainProgram = "pkg_pfs_tool";
-        platforms = supported-systems;
-      };
     };
   }
 )
